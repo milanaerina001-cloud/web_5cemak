@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block lab %}РГЗ «Рецепты»{% endblock %}
+
+{% block script %}
+<link rel="stylesheet" href="{{ url_for('static', filename='rgz/rgz.css') }}">
+{% endblock %}
+
+{% block main %}
+<h1>Расчётно-графическое задание «Рецепты»</h1>
+<p>Вариант 3. Выполнила: Ерина Милана Вячеславна, ФБИ-43.</p>
+<p><a class="rgz-btn" href="/rgz/">Перейти к рецептам</a></p>
+{% endblock %}

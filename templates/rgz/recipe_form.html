@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block lab %}РГЗ — {{ 'редактирование рецепта' if recipe else 'новый рецепт' }}{% endblock %}
+
+{% block script %}
+<link rel="stylesheet" href="{{ url_for('static', filename='rgz/rgz.css') }}">
+{% endblock %}
+
+{% block main %}
+<h1>{{ 'Редактирование рецепта' if recipe else 'Добавление рецепта' }}</h1>
+
+<div id="rgz-form-error" class="rgz-error"></div>
+
+<form id="recipe-form" class="rgz-auth-form">
+    <div>
+        <label>Название рецепта:
+            <input type="text" name="title" value="{{ recipe.title if recipe else '' }}">
+        </label>
+    </div>
+    <div>
+        <label>Категория:
+            <select name="category">
+                {% for c in categories %}
+                    <option value="{{ c }}" {% if recipe and recipe.category == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </div>
+    <div>
+        <label>Ингредиенты (через запятую):
+            <textarea name="ingredients">{{ recipe.ingredients|map(attribute='name')|join(', ') if recipe else '' }}</textarea>
+        </label>
+    </div>
+    <div>
+        <label>Шаги приготовления (каждый шаг с новой строки):
+            <textarea name="steps">{{ recipe.steps if recipe else '' }}</textarea>
+        </label>
+    </div>
+    <div>
+        <label>Фотография (путь к файлу):
+            <input type="text" name="image" value="{{ recipe.image if recipe else '/static/rgz/recipes/photo_001.jpg' }}">
+        </label>
+    </div>
+    <button type="submit" class="rgz-btn">Сохранить</button>
+    <a class="rgz-btn" href="/rgz/">Отмена</a>
+</form>
+
+<script>
+    window.RGZ_RECIPE_ID = {{ recipe.id if recipe else 'null' }};
+</script>
+<script src="{{ url_for('static', filename='rgz/recipe_form.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block lab %}РГЗ — Рецепты{% endblock %}
+
+{% block script %}
+<link rel="stylesheet" href="{{ url_for('static', filename='rgz/rgz.css') }}">
+{% endblock %}
+
+{% block main %}
+<h1>Рецепты</h1>
+
+<div class="rgz-userbar">
+    {% if user %}
+        <span>Вы вошли как <b>{{ user.login }}</b>{% if user.is_admin %} — администратор{% endif %}</span>
+        {% if user.is_admin %}<a class="rgz-btn" href="/rgz/admin/recipe/new">Добавить рецепт</a>{% endif %}
+        <a class="rgz-btn" href="/rgz/logout">Выйти</a>
+        <form class="rgz-inline" action="/rgz/delete-account" method="post"
+              onsubmit="return confirm('Удалить свой аккаунт?');">
+            <button type="submit" class="rgz-btn rgz-danger">Удалить аккаунт</button>
+        </form>
+    {% else %}
+        <span>Вы не авторизованы — доступны просмотр и поиск рецептов.</span>
+        <a class="rgz-btn" href="/rgz/login">Войти</a>
+        <a class="rgz-btn" href="/rgz/register">Регистрация</a>
+    {% endif %}
+</div>
+
+<form id="rgz-search" class="rgz-search">
+    <div>
+        <label>Название рецепта:
+            <input type="text" name="q" placeholder="например, борщ">
+        </label>
+    </div>
+    <div>
+        <label>Ингредиенты (через запятую):
+            <input type="text" name="ingredients" placeholder="картофель, морковь">
+        </label>
+    </div>
+    <div class="rgz-modes">
+        <label><input type="radio" name="mode" value="all" checked>
+            в рецепте должны быть все ингредиенты</label>
+        <label><input type="radio" name="mode" value="any">
+            в рецепте должен быть хотя бы один ингредиент</label>
+    </div>
+    <button type="submit" class="rgz-btn">Найти</button>
+</form>
+
+<p id="rgz-count" class="rgz-count">Загрузка…</p>
+<div id="rgz-list"></div>
+
+<script>
+    window.RGZ_IS_ADMIN = {{ 'true' if user and user.is_admin else 'false' }};
+</script>
+<script src="{{ url_for('static', filename='rgz/rgz.js') }}"></script>
+{% endblock %}

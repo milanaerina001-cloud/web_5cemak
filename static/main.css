@@ -1,0 +1,211 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(251, 210, 225);
+    color: rgb(74, 44, 58);
+    line-height: 1.6;
+}
+
+header {
+    background-color: rgb(201, 122, 150);
+    color: rgb(255, 255, 255);
+    padding: 20px 40px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgb(248, 187, 208);
+}
+
+main {
+    flex: 1;
+    width: 70%;
+    max-width: 1800px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgb(244, 143, 177);
+}
+
+footer {
+    background-color: rgb(201, 122, 150);
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 15px 40px;
+    margin-top: 40px;
+    font-size: 14px;
+    box-shadow: 0 -2px 6px rgb(248, 187, 208);
+}
+
+.error {
+    color: red;
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+.error {
+    color: red;
+    font-style: italic;
+    margin: 5px;
+}
+
+.navbar {
+    background-color: rgb(198, 176, 227); 
+    padding: 15px;
+    border: 1px solid rgb(164, 156, 201);
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.nav-links a {
+    text-decoration: none; 
+    color: black;
+    background-color: rgb(247, 212, 255);
+    padding: 5px 10px;
+    margin-right: 10px; 
+    border: 1px solid rgb(251, 120, 255); 
+    display: inline-block;
+}
+
+#office-list {
+    list-style: none;
+    padding: 0;
+}
+
+#office-list li {
+    margin-bottom: 8px;
+}
+
+#office-list li button {
+    margin-left: 10px;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+#total-price {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid rgb(201, 122, 150);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* --- Лабораторная работа 8 --- */
+
+.kb-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    line-height: 2.2;
+}
+
+.kb-user {
+    font-weight: bold;
+}
+
+.kb-error {
+    color: #b00020;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.kb-form div {
+    margin-bottom: 12px;
+}
+
+.kb-form input[type="text"],
+.kb-form input[type="password"],
+.kb-form textarea {
+    width: 100%;
+    max-width: 480px;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid rgb(201, 122, 150);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.kb-form textarea {
+    min-height: 140px;
+}
+
+.kb-button,
+.kb-form button,
+.kb-article button {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgb(201, 122, 150);
+    border-radius: 6px;
+    background: rgb(251, 210, 225);
+    color: rgb(74, 44, 58);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.kb-button:hover,
+.kb-form button:hover,
+.kb-article button:hover {
+    background: rgb(248, 187, 208);
+}
+
+.kb-article {
+    border: 1px solid rgb(201, 122, 150);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    background: rgb(255, 245, 249);
+}
+
+.kb-article h2 {
+    margin-top: 0;
+}
+
+.kb-meta {
+    color: #777;
+    font-size: 0.9em;
+}
+
+.kb-inline {
+    display: inline;
+}
+
+.kb-table {
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.kb-table th,
+.kb-table td {
+    border: 1px solid rgb(201, 122, 150);
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.kb-table th {
+    background: rgb(251, 210, 225);
+}
